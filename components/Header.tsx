@@ -11,7 +11,7 @@ export const Header: React.FC = () => (
         Software engineer at <a href="https://www.bloomberg.com/">Bloomberg</a>
       </li>
       <li>
-        <a href="https://twitter.com/OliverJAsh">Twitter</a>
+        <a href="https://bsky.app/profile/oliverjash.me">Bluesky</a>
       </li>
       <li>
         <a href="https://github.com/OliverJAsh">GitHub</a>
