@@ -1,0 +1,27 @@
+---
+import "../style.css";
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Oliver Joseph Ash" href="/rss.xml" />
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Oliver Joseph Ash</a></h1>
+      <ul>
+        <li>Bedfordshire, UK</li>
+        <li>Software engineer at <a href="https://www.bloomberg.com/">Bloomberg</a></li>
+        <li><a href="https://bsky.app/profile/oliverjash.me">Bluesky</a></li>
+        <li><a href="https://github.com/OliverJAsh">GitHub</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content";
+import Page from "../layouts/Page.astro";
+import { formatDate } from "../posts";
+
+export async function getStaticPaths() {
+  return (await getCollection("posts")).map(post => ({
+    params: { id: post.id }, props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date } = post.data;
+---
+<Page title={title.replaceAll("`", "") + " · Oliver Joseph Ash"}>
+  <article>
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    <h1>{title.split("`").map((part, i) => i % 2 ? <code>{part}</code> : part)}</h1>
+    <Content />
+  </article>
+</Page>

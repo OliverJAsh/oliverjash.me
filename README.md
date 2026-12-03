@@ -1,22 +1,25 @@
 # oliverjash.me
 
-Code for https://oliverjash.me/
+A static Astro site. Use Node 22.12 or newer and pnpm, or enter the Nix dev shell.
 
-Featuring:
+    pnpm install
+    pnpm dev
 
-- [MDX](https://mdxjs.com/)
-- [Shiki Twoslash](https://shikijs.github.io/twoslash/)
+Add a Markdown file to `src/content/posts/YYYY/slug.md`. The file path determines its URL. The homepage and full-text RSS feed at `/rss.xml` use the same collection.
 
-## TODO
+    ---
+    title: My article
+    date: 2026-12-03
+    ---
 
-- `next dev` is very slow to serve first request (fine after that)
-- Dependencies of Twoslash samples need to live in root `package.json`, but I want them to live in `package.json` nested inside post folder. How to fix?
-- Twoslash include generates `<undefined>` HTML https://github.com/shikijs/twoslash/issues/73#issuecomment-1003796113
-- https://github.com/shikijs/twoslash/issues/83
+    Article text goes here.
 
-## Notes
+Run `pnpm build` to generate `dist/` and `pnpm preview` to serve the production build.
 
-Future tasks:
+## Archived TypeScript examples
 
-- Generate RSS https://github.com/reactjs/reactjs.org/blob/cb5fc20f5f4ee36d93206b2813f40b784ff7196d/beta/scripts/generateRSS.js
-- https://wooorm.com/server-components-mdx-demo/
+The routing and type annotations articles contain pre-rendered HTML inside Markdown. Hovering over a symbol shows its saved TypeScript signature. Type queries, diagnostic messages and highlighted lines are included in the HTML. Publishing does not require the original TypeScript toolchain.
+
+The editable Twoslash fences and their dependency lockfiles are in Git at commit `a18fd57`. The routing demos remain under their original `pages/2022/` path so the article's GitHub links keep working.
+
+Earlier URLs for which this repository has no article source are listed in `EXTRA_CONTENT_TODO.md`.

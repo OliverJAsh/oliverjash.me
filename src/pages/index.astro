@@ -1,0 +1,27 @@
+---
+import Page from "../layouts/Page.astro";
+import { postsByDate, formatDate } from "../posts";
+import links from "../links.json";
+
+const posts = (await postsByDate()).map(({ id, data }) => ({
+  href: `/${id}`, title: data.title, date: data.date.toISOString().slice(0, 10),
+}));
+const sections = [
+  { title: "Writing", entries: posts },
+  { title: "Presentations", entries: links.presentations },
+  { title: "Writing elsewhere", entries: links.posts },
+];
+---
+<Page title="Oliver Joseph Ash">
+  {sections.map(({ title, entries }) => (
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {entries.map(({ title, href, date }) => <li>
+          <time datetime={date}>{formatDate(date)}</time>{" "}
+          <a href={href}>{title.split("`").map((part, i) => i % 2 ? <code>{part}</code> : part)}</a>
+        </li>)}
+      </ul>
+    </section>
+  ))}
+</Page>
