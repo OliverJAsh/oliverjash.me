@@ -1,0 +1,28 @@
+---
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseHead from '../components/BaseHead.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { postsByDate } from '../posts';
+
+const posts = await postsByDate();
+---
+<html lang="en-GB">
+  <head><BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} /></head>
+  <body>
+    <main>
+      <header>
+        <h1>{SITE_TITLE}</h1>
+        <nav>
+          <a href="https://bsky.app/profile/oliverjash.me">Bluesky</a>{' · '}
+          <a href="https://github.com/OliverJAsh">GitHub</a>{' · '}
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+      <ul>
+        {posts.map(({ id, data }) => (
+          <li><FormattedDate date={data.pubDate} /> — <a href={'/' + id}>{data.title}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

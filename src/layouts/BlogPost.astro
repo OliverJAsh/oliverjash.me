@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { SITE_TITLE } from '../consts';
+import BaseHead from '../components/BaseHead.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en-GB">
+  <head>
+    <BaseHead title={title + ' · ' + SITE_TITLE} description={description} image={heroImage} />
+  </head>
+  <body>
+    <main>
+      <p><a href="/">{SITE_TITLE}</a></p>
+      <article>
+        {heroImage && <Image src={heroImage} alt="" width={1020} height={510} />}
+        <header>
+          <h1>{title}</h1>
+          <FormattedDate date={pubDate} />
+          {updatedDate && <p>Last updated on <FormattedDate date={updatedDate} /></p>}
+        </header>
+        <slot />
+      </article>
+    </main>
+  </body>
+</html>
