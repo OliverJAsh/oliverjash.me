@@ -8,7 +8,7 @@ export const Header: React.FC = () => (
     <ul>
       <li>Northamptonshire, UK</li>
       <li>
-        Web at <a href="https://gitbutler.com/">GitButler</a>
+        Software engineer at <a href="https://www.bloomberg.com/">Bloomberg</a>
       </li>
       <li>
         <a href="https://twitter.com/OliverJAsh">Twitter</a>
